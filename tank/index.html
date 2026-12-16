@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Water Tank Hysteresis — LOGO! Digital Twin</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/shared/style.css">
+</head><body>
+<div class="loading" id="loading">Loading 3D scene…</div>
+<div class="topbar"><a class="chip" href="/">← Home</a><span class="chip"><b>Water tank</b> hysteresis twin</span></div>
+<aside class="hud" id="hud">
+  <header><span><span class="dot" id="runDot"></span>TANK CONTROLLER (HYSTERESIS)</span><button class="toggle-hud" title="Toggle panel">▼</button></header>
+  <div class="body">
+    <div class="kpis">
+      <div class="kpi"><div class="k">Level</div><div class="v" id="vLevel">0.000 m</div></div>
+      <div class="kpi"><div class="k">Pump (Q1)</div><div class="v" id="vPump">ON</div></div>
+      <div class="kpi"><div class="k">Low sensor (0.25 m)</div><div class="v" id="vLow">wet</div></div>
+      <div class="kpi"><div class="k">High sensor (0.95 m)</div><div class="v" id="vHigh">dry</div></div>
+      <div class="kpi"><div class="k">Inflow Qin</div><div class="v" id="vQin">0.0060 m³/s</div></div>
+      <div class="kpi"><div class="k">Outflow Qout</div><div class="v" id="vQout">0.0035 m³/s</div></div>
+    </div>
+    <div class="row mono" style="color:var(--mute);font-size:12px">t = <span id="simT">0</span> s · volume <span id="vVol">0</span> L · <span id="vState"></span></div>
+    <h3>Level vs time</h3>
+    <canvas class="chart" id="chart"></canvas>
+    <h3>LOGO! program (live ladder)</h3>
+    <canvas class="chart" id="ladder" style="height:120px"></canvas>
+    <div class="mono" style="font-size:11px;color:var(--mute);margin-top:4px">Q1 = (/I1 + Q1) · /I2 · I3 &nbsp;|&nbsp; FBD: RS(S = NOT I1, R = I2) AND I3</div>
+    <h3>Controls</h3>
+    <div class="row"><label>Tap</label><input type="range" id="tap" min="0" max="100" step="1" value="100"><span class="mono" id="tapV" style="width:42px;text-align:right">100%</span></div>
+    <div class="row"><button id="stop" class="danger">■ STOP (I3)</button><button id="play" class="primary">❚❚ Pause</button>
+      <label style="min-width:auto">Time</label><div class="seg" id="tsSeg"><button data-v="1">1x</button><button data-v="5">5x</button><button data-v="20">20x</button><button data-v="60">60x</button></div></div>
+    <div class="row"><label>Start level</label><input type="range" id="startLevel" min="0" max="1.1" step="0.01" value="0.70"><span class="mono" id="startLevelV" style="width:48px;text-align:right">0.70 m</span></div>
+    <div class="row"><label>Start pump</label><select id="startPump"><option value="1">ON</option><option value="0">OFF</option></select>
+      <button id="reset">Reset</button></div>
+    <div class="row"><label>Sensor fault</label><select id="fault">
+      <option value="none">None</option><option value="highStuckDry">High sensor stuck dry</option>
+      <option value="lowStuckWet">Low sensor stuck wet</option><option value="lowStuckDry">Low sensor stuck dry</option></select></div>
+    <div class="row"><button id="tests" style="width:100%">Run acceptance tests (T1–T6)</button></div>
+    <div class="mono" style="font-size:11px;color:var(--mute)">Tank 1.20 × 0.60 m (A = 0.72 m²), 1.10 m tall · outlet Ø45 mm, Cd 0.6 · pump 0.006 m³/s</div>
+  </div>
+</aside>
+<div class="hint">Click the orange valve to change the tap · click the red mushroom button to stop · drag to orbit</div>
+<div class="modal" id="tModal"><div class="card">
+  <h2>Acceptance tests</h2>
+  <p>Run headlessly on the same simulation model (DT = 0.05 s) used by the 3D twin. T7 (LOGO! hardware simulation) is covered by the ladder view, which evaluates the same rung each scan.</p>
+  <table><thead><tr><th>Test</th><th>Result</th><th style="text-align:left">Key numbers</th></tr></thead><tbody id="tRows"></tbody></table>
+  <div class="row" style="justify-content:flex-end;margin-top:12px"><button id="tClose">Close</button></div>
+</div></div>
+<script type="module" src="/src/tank/main.js"></script>
+</body></html>

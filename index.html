@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Isaac Sim Web Twins — 3D interactive simulations</title>
+<meta name="description" content="Two browser-based 3D digital twins: a conveyor lookahead energy simulation and a water tank hysteresis controller.">
+<rect width='32' height='32' rx='7' fill='%230e7490'/><path d='M6 20h20M9 14h6v6H9zM18 10h5v10h-5z' stroke='white' stroke-width='2' fill='none'/></svg>">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/shared/style.css">
+</head><body>
+<main class="landing">
+  <h1>Isaac Sim Web Twins</h1>
+  <p class="sub">Two digital-twin simulations, originally specified for NVIDIA Isaac Sim, rebuilt as fully 3D, interactive web apps that run in any browser, including phones. No GPU workstation required.</p>
+  <div class="cards">
+    <a class="card-link" href="/conveyor/">
+      <svg class="art" viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice">
+        <defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#16283a"/><stop offset="1" stop-color="#0c141d"/></linearGradient></defs>
+        <rect width="400" height="180" fill="url(#g1)"/>
+        <rect x="20" y="112" width="360" height="14" rx="3" fill="#1d2329"/>
+        <rect x="20" y="126" width="360" height="5" fill="#9aa4ae"/>
+        <g fill="#22c55e"><circle cx="190" cy="100" r="5"/></g><circle cx="265" cy="100" r="5" fill="#f59e0b"/><circle cx="340" cy="100" r="5" fill="#334a6e"/>
+        <path d="M95 40 L95 112 M135 40 L135 112 M90 40 H140" stroke="#cbd5e1" stroke-width="4"/>
+        <path d="M115 46 L92 112 H138 Z" fill="#38bdf8" opacity=".25"/>
+        <rect x="108" y="40" width="14" height="10" fill="#0f172a"/>
+        <g fill="#c08a52" stroke="#8a5f33"><rect x="40" y="94" width="30" height="18"/><rect x="200" y="94" width="30" height="18"/><rect x="150" y="94" width="30" height="18"/></g>
+      </svg>
+      <div class="txt"><h2>Conveyor Lookahead — Energy &amp; Flow</h2>
+      <p>Infeed belt, overhead camera scan gate and three zone conveyors. Compare <b>always-on</b>, <b>timeout</b> and <b>vision-lookahead</b> control on energy, restarts and package delay.</p>
+      <div class="tags"><span>Three.js</span><span>3 control modes</span><span>Compare modes</span><span>Live power chart</span></div></div>
+    </a>
+    <a class="card-link" href="/tank/">
+      <svg class="art" viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice">
+        <defs><linearGradient id="g2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1b1830"/><stop offset="1" stop-color="#0c111a"/></linearGradient></defs>
+        <rect width="400" height="180" fill="url(#g2)"/>
+        <rect x="140" y="40" width="130" height="100" fill="none" stroke="#a5c8e4" stroke-opacity=".6" stroke-width="3"/>
+        <rect x="142" y="80" width="126" height="58" fill="#3b82f6" opacity=".55"/>
+        <path d="M70 140 V20 H200 V36" stroke="#9aa4ae" stroke-width="7" fill="none"/>
+        <rect x="200" y="36" width="4" height="44" fill="#93c5fd" opacity=".8"/>
+        <rect x="45" y="128" width="50" height="22" rx="6" fill="#dc2626"/><circle cx="70" cy="122" r="5" fill="#22c55e"/>
+        <path d="M270 130 H320 V150" stroke="#9aa4ae" stroke-width="6" fill="none"/><rect x="288" y="122" width="12" height="6" fill="#f97316"/>
+        <line x1="255" y1="45" x2="255" y2="140" stroke="#cbd5e1" stroke-width="2"/><circle cx="255" cy="125" r="4" fill="#22c55e"/><circle cx="255" cy="55" r="4" fill="#475569"/>
+        <rect x="110" y="150" width="200" height="6" fill="#64748b"/>
+      </svg>
+      <div class="txt"><h2>Water Tank Hysteresis — LOGO! Twin</h2>
+      <p>Pump, open acrylic tank, low/high level sensors and a Siemens LOGO!-style latch <span class="mono">Q1 = (/I1 + Q1)·/I2·I3</span>. Torricelli outflow, live trend, ladder view and acceptance tests T1–T6.</p>
+      <div class="tags"><span>Three.js</span><span>Hysteresis control</span><span>Ladder view</span><span>Acceptance tests</span></div></div>
+    </a>
+  </div>
+  <p class="foot">Drag to orbit · scroll or pinch to zoom · right-drag or two-finger drag to pan</p>
+</main>
+</body></html>

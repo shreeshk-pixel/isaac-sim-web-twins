@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Conveyor Lookahead — Energy & Flow Simulation</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/shared/style.css">
+</head><body>
+<div class="loading" id="loading">Loading 3D scene…</div>
+<div class="topbar"><a class="chip" href="/">← Home</a><span class="chip"><b>Conveyor</b> lookahead twin</span></div>
+<aside class="hud" id="hud">
+  <header><span><span class="dot" id="runDot"></span>CONVEYOR CONTROLLER</span><button class="toggle-hud" title="Toggle panel">▼</button></header>
+  <div class="body">
+    <div class="row"><label>Mode</label>
+      <div class="seg" id="modeSeg"><button data-v="always">Always</button><button data-v="timeout">Timeout</button><button data-v="vision">Vision</button></div></div>
+    <div class="row"><label>Pattern</label>
+      <div class="seg" id="patSeg"><button data-v="steady">Steady</button><button data-v="sparse">Sparse</button><button data-v="burst">Burst</button></div></div>
+    <div class="row"><label>Seed</label><input type="number" id="seed" value="42" min="0" step="1">
+      <label style="min-width:auto">Speed</label><div class="seg" id="spdSeg"><button data-v="1">1x</button><button data-v="2">2x</button><button data-v="5">5x</button></div></div>
+    <div class="row">
+      <button id="play" class="primary">▶ Play</button><button id="step">Step</button><button id="reset">Reset</button>
+      <button id="compare">Compare modes</button>
+    </div>
+    <div class="row mono" style="color:var(--mute);font-size:12px">t = <span id="simT">0.0</span> / 60.0 s · <span id="status">ready</span></div>
+    <h3>Zones</h3>
+    <table><thead><tr><th>Zone</th><th>State</th><th>Power</th><th>Energy</th><th>Restarts</th></tr></thead><tbody id="zoneRows"></tbody></table>
+    <h3>Totals</h3>
+    <div class="kpis">
+      <div class="kpi"><div class="k">Zone energy</div><div class="v" id="kE">0.0 kJ</div></div>
+      <div class="kpi"><div class="k">Restarts</div><div class="v" id="kR">0</div></div>
+      <div class="kpi"><div class="k">Avg / max wait</div><div class="v" id="kW">0.00 / 0.00 s</div></div>
+      <div class="kpi"><div class="k">Delivered</div><div class="v" id="kD">0</div></div>
+      <div class="kpi"><div class="k">On belt / queued</div><div class="v" id="kB">0 / 0</div></div>
+      <div class="kpi"><div class="k">Camera misses</div><div class="v" id="kM">0</div></div>
+    </div>
+    <h3>Zone power vs time (kW)</h3>
+    <canvas class="chart" id="chart"></canvas>
+    <h3>Event log</h3>
+    <div id="log" class="mono" style="font-size:11px;color:var(--mute);max-height:110px;overflow:auto"></div>
+  </div>
+</aside>
+<div class="hint">Drag to orbit · scroll to zoom · right-drag to pan</div>
+<div class="modal" id="cmpModal"><div class="card">
+  <h2>Compare modes — <span id="cmpPat"></span></h2>
+  <p>All three control modes run headlessly over the same 60 s arrival sequence (seed <span id="cmpSeed"></span>). Energy counts the three zone drives, including the 0.5 kJ start-up penalty per restart.</p>
+  <table><thead><tr><th>Mode</th><th>Energy (kJ)</th><th>Saved vs always</th><th>Restarts</th><th>Avg wait (s)</th><th>Max wait (s)</th><th>Delivered</th></tr></thead><tbody id="cmpRows"></tbody></table>
+  <h3 style="font-size:11px;color:var(--mute);letter-spacing:.1em;margin-top:16px">ALL PATTERNS (VISION vs ALWAYS)</h3>
+  <table><thead><tr><th>Pattern</th><th>Always</th><th>Timeout</th><th>Vision</th><th>Vision saved</th></tr></thead><tbody id="cmpAll"></tbody></table>
+  <div class="row" style="justify-content:flex-end;margin-top:12px"><button id="cmpClose">Close</button></div>
+</div></div>
+<script type="module" src="/src/conveyor/main.js"></script>
+</body></html>
